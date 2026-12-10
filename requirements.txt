@@ -1,0 +1,12 @@
+pyspark==3.5.1
+pandas>=2.0
+pyarrow>=14
+polars>=1.0
+plotly>=5.24
+ipywidgets>=8
+requests
+beautifulsoup4
+psutil
+prefect>=3,<4
+matplotlib
+kaleido  # opcional: exportar figuras a PNG

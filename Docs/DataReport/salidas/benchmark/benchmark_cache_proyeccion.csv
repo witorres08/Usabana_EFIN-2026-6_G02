@@ -1,0 +1,7 @@
+prueba,variante,segundos,desv
+"3 acciones · derivado barato (Parquet + join) · 3,878,560 reg.",sin caché,4.807,1.013
+"3 acciones · derivado barato (Parquet + join) · 3,878,560 reg.",persist(MEMORY_AND_DISK),13.581,0.262
+"3 acciones · derivado costoso (CSV + tipado de fechas) · 3,878,560 reg.",sin caché,222.297,12.948
+"3 acciones · derivado costoso (CSV + tipado de fechas) · 3,878,560 reg.",persist(MEMORY_AND_DISK),94.238,5.346
+"Lectura completa de Processed · 242,410 reg.",todas las columnas (15),1.716,0.652
+"Lectura completa de Processed · 242,410 reg.",proyección (2 columnas),0.629,0.014

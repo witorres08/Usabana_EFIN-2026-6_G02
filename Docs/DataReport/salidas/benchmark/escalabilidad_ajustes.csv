@@ -1,0 +1,4 @@
+herramienta,costo_fijo_s,seg_por_millon,R2,throughput_max_Mreg_s,bytes_por_registro,capacidad_RAM_Mreg
+Polars,0.136,0.322,0.821,3.16,168.0,56.6
+PySpark,1.849,1.034,0.9586,0.69,,
+pandas,0.542,1.054,0.9668,0.87,215.0,44.3

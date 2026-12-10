@@ -1,0 +1,22 @@
+Métrica,Valor
+run_id,20261210_172421_a84bce
+Entorno,colab
+Spark,3.5.1
+Núcleos / particiones,2 / 6
+Caché soportada,True
+Formato Gold,parquet
+Orquestador,prefect
+Estado,EXITOSA
+Duración total (s),195.8
+Meses procesados,24
+Periodo,2024-11 a 2026-10
+MB en Raw (CSV),25.7
+MB en Processed (Parquet),6.0
+Registros leídos,243924
+Duplicados,724
+Válidos,242410
+Cuarentena,790
+Filas de archivos excluidos (fecha no reconocida),0 · []
+% válidos,99.379
+Reglas aprobadas / con observaciones / fallidas,11 / 7 / 0
+Memoria pico (MB / %),"4,865 / 37.5"

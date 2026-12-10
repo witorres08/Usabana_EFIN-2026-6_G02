@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIES Bogotá · Dashboard ejecutivo</title>
+<style>
+:root{--bg:#f4f5f8;--panel:#fff;--ink:#1a1f2b;--muted:#5d6577;--line:#e3e6ee;--navy:#1f3864;--red:#b2182b;--red2:#ef8a62;--blue:#4393c3;--green:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 28px 14px}
+header h1{margin:0;font-size:22px;font-weight:650;letter-spacing:.2px}
+header p{margin:4px 0 0;color:#c8d2e6;font-size:13px}
+.filtros{display:flex;flex-wrap:wrap;gap:14px;align-items:end;padding:14px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.filtros label{display:flex;flex-direction:column;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;gap:4px}
+.filtros select{font-size:14px;padding:6px 8px;border:1px solid #c9cfdb;border-radius:6px;min-width:190px;background:#fff;color:var(--ink)}
+.filtros button{padding:7px 14px;border:1px solid #c9cfdb;background:#fff;border-radius:6px;cursor:pointer;font-size:13px}
+.estado{margin-left:auto;font-size:12px;color:var(--muted)}
+main{padding:18px 28px 32px;max-width:1500px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .t{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:30px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+.neg{color:var(--blue)}.pos{color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px 6px;min-width:0}
+.card h2{font-size:14px;margin:2px 0 2px;font-weight:650}
+.card .sub{font-size:12px;color:var(--muted);margin-bottom:4px}
+.wide{grid-column:1 / -1}
+.chart{width:100%;height:300px}
+.hallazgos{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:14px}
+.hallazgos h2{font-size:15px;margin:0 0 8px}
+.hallazgos ol{margin:0;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.hallazgos li b{color:var(--navy)}
+footer{font-size:12px;color:var(--muted);padding:0 28px 24px;max-width:1500px;margin:0 auto}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hallazgos ol{grid-template-columns:1fr}.estado{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SIES Bogotá · Línea 123 — Emergencias de salud</h1>
+  <p>Dashboard ejecutivo · 24 meses (nov‑2024 a oct‑2026) · 242.410 incidentes · fuente: capa Gold del pipeline PySpark (Grupo 2, Herramientas de Big Data, Universidad de La Sabana)</p>
+</header>
+<div class="filtros">
+  <label>Localidad<select id="f-loc"></select></label>
+  <label>Periodo<select id="f-per">
+    <option value="0">24 meses (nov‑2024 a oct‑2026)</option>
+    <option value="1">Año 1 (nov‑2024 a oct‑2025)</option>
+    <option value="2">Año 2 (nov‑2025 a oct‑2026)</option></select></label>
+  <label>Tipo de emergencia<select id="f-cat"></select></label>
+  <button id="reset">Restablecer</button>
+  <span class="estado" id="estado"></span>
+</div>
+<main>
+  <section class="kpis">
+    <div class="kpi"><div class="t">Incidentes</div><div class="v" id="k-n">–</div><div class="s" id="k-n-s"></div></div>
+    <div class="kpi"><div class="t">Promedio diario</div><div class="v" id="k-dia">–</div><div class="s">incidentes por día</div></div>
+    <div class="kpi"><div class="t">Variación interanual</div><div class="v" id="k-yoy">–</div><div class="s">año 2 vs año 1 (misma selección)</div></div>
+    <div class="kpi"><div class="t">% prioridad crítica</div><div class="v" id="k-crit">–</div><div class="s" id="k-crit-s"></div></div>
+    <div class="kpi"><div class="t">Mediana a recepción</div><div class="v" id="k-rec">–</div><div class="s" id="k-rec-s"></div></div>
+  </section>
+  <section class="grid">
+    <div class="card wide"><h2>¿Cómo evoluciona la demanda?</h2><div class="sub">Promedio diario por mes; la zona sombreada es el periodo seleccionado</div><div id="g-serie" class="chart"></div></div>
+    <div class="card"><h2>¿A qué hora y día se concentran las llamadas?</h2><div class="sub">Incidentes promedio por día, según hora y día de la semana</div><div id="g-heat" class="chart"></div></div>
+    <div class="card"><h2>¿Dónde se concentran?</h2><div class="sub">Top 10 localidades (la localidad seleccionada se resalta)</div><div id="g-loc" class="chart"></div></div>
+    <div class="card"><h2>¿Qué tipo de emergencias?</h2><div class="sub">Incidentes por categoría clínica y prioridad</div><div id="g-cat" class="chart"></div></div>
+    <div class="card"><h2>¿Qué tan oportuna es la recepción?</h2><div class="sub">Mediana de minutos de inicio a recepción por prioridad</div><div id="g-rec" class="chart"></div></div>
+  </section>
+  <section class="hallazgos">
+    <h2>Hallazgos clave y recomendaciones (24 meses)</h2>
+    <ol>
+      <li><b>Pico 9–11 h:</b> 20,8 % de las llamadas en 3 horas. → Reforzar dotación de 8 a 12 h en días hábiles.</li>
+      <li><b>Valle 17–18 h:</b> la mitad de lo esperado (≈5.900 incidentes/año). → Auditar la entrega de turno.</li>
+      <li><b>Concentración territorial:</b> 5 localidades = 49,6 %; Kennedy ≈47/día. → Pre‑posicionar recursos en el occidente.</li>
+      <li><b>Salud mental 17,8 %:</b> intento de suicidio ≈21/día, mediana 24 años, mayor peso nocturno. → Psicólogo en regulación 13–24 h.</li>
+      <li><b>Inversión de prioridad:</b> Crítica 198 min vs Alta 185 min; dato sólo en 47 % de críticos. → Registro automático y SLA.</li>
+      <li><b>Demanda −11,5 % interanual</b> en los 12 meses. → Validar cambios de registro y pronosticar la demanda.</li>
+    </ol>
+  </section>
+</main>
+<footer>Datos: Secretaría Distrital de Salud — portal de Datos Abiertos de Bogotá. Procesamiento: arquitectura Medallion con PySpark orquestada con Prefect; este archivo es autocontenido (datos agregados de la capa Gold y Plotly embebidos).</footer>
+<script>/*__PLOTLY__*/</script>
+<script>
+const D = /*__DATA__*/;
+const fmt = (x, d=0) => x == null || isNaN(x) ? '–' : x.toLocaleString('es-CO', {minimumFractionDigits: d, maximumFractionDigits: d});
+const PR = ['Crítica','Alta','Media','Baja'], COLP = ['#b2182b','#ef8a62','#fddbc7','#92c5de'];
+const DIAS = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const ymLabel = ym => MES[+ym.slice(5)-1] + '‑' + ym.slice(2,4);
+const titulo = s => s.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+const sel = id => document.getElementById(id);
+D.locs.forEach((l,i) => sel('f-loc').add(new Option(titulo(l), i)));
+sel('f-loc').add(new Option('Todas las localidades', -1), 0); sel('f-loc').value = -1;
+D.cats.forEach((c,i) => sel('f-cat').add(new Option(c, i)));
+sel('f-cat').add(new Option('Todos los tipos', -1), 0); sel('f-cat').value = -1;
+// Plotly modifica los objetos de layout que recibe: se crea uno nuevo en cada gráfico
+const base = (extra = {}) => Object.assign({margin:{l:46,r:12,t:8,b:36}, font:{family:'-apple-system,Segoe UI,Roboto,Arial',size:12,color:'#1a1f2b'},
+             paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', xaxis:{gridcolor:'#eef0f5'}, yaxis:{gridcolor:'#eef0f5'}}, extra);
+const CFG = {displaylogo:false, responsive:true, modeBarButtonsToRemove:['lasso2d','select2d']};
+const enPeriodo = (yi, per) => per == 0 || (per == 1 ? yi < 12 : yi >= 12);
+
+function render(){
+  const loc = +sel('f-loc').value, per = +sel('f-per').value, cat = +sel('f-cat').value;
+  const okLC = r => (loc < 0 || r[0] == loc) && (cat < 0 || r[2] == cat);
+  // KPIs y serie
+  let n = 0, crit = 0, y1 = 0, y2 = 0; const mes = new Array(D.yms.length).fill(0);
+  const porLoc = new Array(D.locs.length).fill(0), porCat = D.cats.map(() => [0,0,0,0]);
+  for (const r of D.A){
+    const [l, y, c, p, k] = r;
+    const lc = (loc < 0 || l == loc), cc = (cat < 0 || c == cat), pp = enPeriodo(y, per);
+    if (lc && cc){ mes[y] += k; if (y < 12) y1 += k; else y2 += k; }
+    if (lc && cc && pp){ n += k; if (p == 0) crit += k; }
+    if (cc && pp) porLoc[l] += k;
+    if (lc && pp) porCat[c][p] += k;
+  }
+  const dias = per == 0 ? 730 : 365;
+  sel('k-n').textContent = fmt(n); sel('k-n-s').textContent = `${fmt(n / 242410 * 100, n / 242410 < 0.01 ? 2 : 1)} % del total`;
+  sel('k-dia').textContent = fmt(n / dias, 1);
+  const yoy = y1 ? (y2 / y1 - 1) * 100 : null;
+  sel('k-yoy').textContent = yoy == null ? '–' : (yoy > 0 ? '+' : '') + fmt(yoy, 1) + ' %';
+  sel('k-yoy').className = 'v ' + (yoy < 0 ? 'neg' : 'pos');
+  sel('k-crit').textContent = n ? fmt(crit / n * 100, 1) + ' %' : '–'; sel('k-crit-s').textContent = `${fmt(crit)} incidentes críticos`;
+  const C = D.C[(loc < 0 ? '*' : D.locs[loc]) + '|' + per];
+  sel('k-rec').textContent = C.medall == null ? '–' : fmt(C.medall) + ' min';
+  sel('k-rec-s').textContent = `dato disponible en ${fmt(C.cob, 1)} % · no filtra por tipo`;
+  sel('estado').textContent = `${fmt(n)} incidentes seleccionados`;
+
+  // Serie mensual (promedio diario)
+  const diasMes = D.yms.map(ym => new Date(+ym.slice(0,4), +ym.slice(5), 0).getDate());
+  const x = D.yms.map(ymLabel), yv = mes.map((v,i) => v / diasMes[i]);
+  const shapes = per == 0 ? [] : [{type:'rect', xref:'x', yref:'paper', x0: per == 1 ? -0.5 : 11.5, x1: per == 1 ? 11.5 : 23.5, y0:0, y1:1, fillcolor:'#fddbc7', opacity:.35, line:{width:0}}];
+  Plotly.react('g-serie', [{x, y: yv, type:'scatter', mode:'lines+markers', line:{color:'#b2182b', width:2.5}, marker:{size:6},
+    hovertemplate:'%{x}: %{y:.1f} incidentes/día<extra></extra>'}],
+    base({shapes, yaxis:{gridcolor:'#eef0f5', title:'incidentes/día', rangemode:'tozero', type:'linear'}, xaxis:{gridcolor:'#eef0f5', type:'category'}}), CFG);
+
+  // Heatmap
+  const H = Array.from({length:7}, () => new Array(24).fill(0));
+  for (const r of D.B){
+    const [l, c, h, w, hr, k] = r;
+    if ((loc < 0 || l == loc) && (cat < 0 || c == cat) && (per == 0 || h == per)) H[w][hr] += k;
+  }
+  const semanas = dias / 7;
+  Plotly.react('g-heat', [{z: H.map(f => f.map(v => v / semanas)), x: [...Array(24).keys()], y: DIAS, type:'heatmap', colorscale:'Reds',
+    hovertemplate:'%{y} %{x}:00 h<br>%{z:.1f} incidentes promedio<extra></extra>', colorbar:{thickness:10}}],
+    base({margin:{l:40,r:10,t:8,b:36}, yaxis:{autorange:'reversed', type:'category'}, xaxis:{dtick:2, title:'hora del día', type:'linear'}}), CFG);
+
+  // Localidades
+  const orden = porLoc.map((v,i) => [v,i]).sort((a,b) => b[0]-a[0]).slice(0,10).reverse();
+  const totLoc = porLoc.reduce((a,b) => a+b, 0) || 1;
+  Plotly.react('g-loc', [{y: orden.map(o => titulo(D.locs[o[1]])), x: orden.map(o => o[0]), type:'bar', orientation:'h',
+    marker:{color: orden.map(o => o[1] == loc ? '#1f3864' : '#b2182b')}, text: orden.map(o => fmt(o[0] / totLoc * 100, 1) + ' %'),
+    textposition:'auto', hovertemplate:'%{y}: %{x:,} incidentes<extra></extra>'}],
+    base({margin:{l:120,r:12,t:8,b:30}, xaxis:{gridcolor:'#eef0f5', type:'linear'}, yaxis:{type:'category'}}), CFG);
+
+  // Categorías × prioridad
+  const ordC = porCat.map((v,i) => [v.reduce((a,b)=>a+b,0), i]).filter(o => o[0] > 0).sort((a,b) => a[0]-b[0]);
+  Plotly.react('g-cat', PR.map((p, j) => ({y: ordC.map(o => D.cats[o[1]]), x: ordC.map(o => porCat[o[1]][j]), name:p, type:'bar',
+    orientation:'h', marker:{color: COLP[j], line:{color: ordC.map(o => o[1] == cat ? '#1f3864' : 'rgba(0,0,0,0)'), width:2}},
+    hovertemplate:'%{y} · '+p+': %{x:,}<extra></extra>'})),
+    base({barmode:'stack', margin:{l:140,r:12,t:8,b:30}, legend:{orientation:'h', y:-0.15}, xaxis:{gridcolor:'#eef0f5', type:'linear'}, yaxis:{type:'category'}}), CFG);
+
+  // Recepción
+  Plotly.react('g-rec', [{x: PR, y: C.med, type:'bar', marker:{color: COLP}, text: C.med.map(v => v == null ? '' : fmt(v) + ' min'),
+    textposition:'outside', hovertemplate:'%{x}: %{y:.0f} min<extra></extra>'}],
+    base({yaxis:{gridcolor:'#eef0f5', title:'minutos (mediana)', rangemode:'tozero', type:'linear'}, xaxis:{type:'category'}}), CFG);
+}
+['f-loc','f-per','f-cat'].forEach(id => sel(id).addEventListener('change', render));
+sel('reset').onclick = () => { sel('f-loc').value = -1; sel('f-per').value = 0; sel('f-cat').value = -1; render(); };
+render();
+</script>
+</body>
+</html>

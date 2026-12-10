@@ -1,0 +1,43 @@
+== Physical Plan ==
+AdaptiveSparkPlan (6)
++- HashAggregate (5)
+   +- Exchange (4)
+      +- HashAggregate (3)
+         +- Project (2)
+            +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [localidad_std#12180, year#12190, month#12191]
+Batched: true
+Location: InMemoryFileIndex [file:/content/u5_trabajo/processed/emergencias]
+PartitionFilters: [isnotnull(year#12190), isnotnull(month#12191), (year#12190 = 2026), (month#12191 = 10)]
+ReadSchema: struct<localidad_std:string>
+
+(2) Project
+Output [1]: [localidad_std#12180]
+Input [3]: [localidad_std#12180, year#12190, month#12191]
+
+(3) HashAggregate
+Input [1]: [localidad_std#12180]
+Keys [1]: [localidad_std#12180]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#12218L]
+Results [2]: [localidad_std#12180, count#12219L]
+
+(4) Exchange
+Input [2]: [localidad_std#12180, count#12219L]
+Arguments: hashpartitioning(localidad_std#12180, 6), ENSURE_REQUIREMENTS, [plan_id=5863]
+
+(5) HashAggregate
+Input [2]: [localidad_std#12180, count#12219L]
+Keys [1]: [localidad_std#12180]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#12214L]
+Results [2]: [localidad_std#12180, count(1)#12214L AS count#12215L]
+
+(6) AdaptiveSparkPlan
+Output [2]: [localidad_std#12180, count#12215L]
+Arguments: isFinalPlan=false
+
+

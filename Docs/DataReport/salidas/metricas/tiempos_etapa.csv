@@ -1,0 +1,6 @@
+run_id,etapa,segundos,estado,intento,momento
+20261210_172421_a84bce,catalogo_portal,13.831,OK,1,2026-12-10T17:25:05
+20261210_172421_a84bce,ingesta_bronze,37.574,OK,1,2026-12-10T17:25:29
+20261210_172421_a84bce,silver_processed,137.147,OK,1,2026-12-10T17:27:46
+20261210_172421_a84bce,gold_curated,20.73,OK,1,2026-12-10T17:28:07
+20261210_172421_a84bce,copia_resultados,29.433,OK,1,2026-12-10T17:29:14

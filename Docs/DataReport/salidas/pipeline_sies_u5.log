@@ -1,0 +1,37 @@
+2026-12-10 17:24:21 | INFO    | SIES U5 · run_id 20261210_172421_a84bce · entorno colab · Spark 3.5.1 · particiones 6
+2026-12-10 17:25:05 | INFO    | [catalogo_portal] OK en 13.83 s
+2026-12-10 17:25:10 | INFO    | [ingesta_bronze] fuente: API CKAN · meses publicados: 88 · seleccionados: 24 (2024-11 a 2026-10)
+2026-12-10 17:25:29 | INFO    | [ingesta_bronze] 24 archivos aceptados de 24 · 25.7 MB en raw
+2026-12-10 17:25:29 | INFO    | [ingesta_bronze] OK en 37.57 s
+2026-12-10 17:25:29 | INFO    | [orquestacion] ingesta_bronze: Completed
+2026-12-10 17:27:18 | INFO    | [cache] silver_tipado: 243,200 filas en caché (MEMORY_AND_DISK)
+2026-12-10 17:27:26 | WARNING | [silver_processed] emergencias_202412.csv: 92 de 12,022 fechas no convertibles (0.8 %) · ejemplos: ['SIN_D']
+2026-12-10 17:27:29 | WARNING | [silver_processed] emergencias_202411.csv: 44 de 11,149 fechas no convertibles (0.4 %) · ejemplos: ['SIN_D']
+2026-12-10 17:27:45 | INFO    | [silver_processed] control de esquema: 17 columnas conformes con el contrato
+2026-12-10 17:27:46 | INFO    | [silver_processed] 243,924 leídos = 724 duplicados + 242,410 válidos + 790 cuarentena + 0 de archivos excluidos -> OK
+2026-12-10 17:27:46 | INFO    | [silver_processed] OK en 137.15 s
+2026-12-10 17:27:46 | INFO    | [orquestacion] silver_processed: Completed
+2026-12-10 17:27:48 | INFO    | [cache] processed_proyectado: 242,410 filas en caché (MEMORY_AND_DISK)
+2026-12-10 17:27:55 | INFO    | [gold_curated] fact_incidente: filas = Processed: 242,410 (esperado 242,410) -> OK
+2026-12-10 17:27:56 | INFO    | [gold_curated] fact_incidente: fecha_id sin dimensión: 0 (esperado 0) -> OK
+2026-12-10 17:27:56 | INFO    | [gold_curated] fact_incidente: localidad_id sin dimensión: 0 (esperado 0) -> OK
+2026-12-10 17:27:57 | INFO    | [gold_curated] fact_incidente: código sin dimensión: 0 (esperado 0) -> OK
+2026-12-10 17:28:00 | INFO    | [gold_curated] dashboard_base: filas = Processed: 242,410 (esperado 242,410) -> OK
+2026-12-10 17:28:01 | INFO    | [gold_curated] temporal_dia_hora: suma de incidentes = 242,410 (esperado 242,410) -> OK
+2026-12-10 17:28:02 | INFO    | [gold_curated] localidad_mes: suma de incidentes = 242,410 (esperado 242,410) -> OK
+2026-12-10 17:28:05 | INFO    | [gold_curated] cubo_dashboard: suma de incidentes = 242,410 (esperado 242,410) -> OK
+2026-12-10 17:28:07 | INFO    | [gold_curated] formato parquet · dim_fecha 730 · dim_hora 24 · dim_localidad 20 · dim_tipo_incidente 27 · dim_prioridad 4 · fact_incidente 242,410 · dashboard_base 242,410 · temporal_dia_hora 17,494 · localidad_mes 462 · eficiencia_prioridad_turno 384 · cubo_dashboard 152,120
+2026-12-10 17:28:07 | INFO    | [gold_curated] OK en 20.73 s
+2026-12-10 17:28:07 | INFO    | [orquestacion] gold_curated: Completed
+2026-12-10 17:28:07 | INFO    | [orquestacion] subflow sies-etl-medallion: Completed
+2026-12-10 17:28:07 | INFO    | [orquestacion] auditoria_volumenes: Completed
+2026-12-10 17:28:07 | INFO    | === Ejecución EXITOSA en 195.8 s · 24 meses (2024-11 a 2026-10) · 242,410 válidos · memoria pico 4,865 MB (37.5 %) ===
+2026-12-10 17:28:11 | INFO    | [auditoria] bronze: 243,924 filas
+2026-12-10 17:28:11 | INFO    | [auditoria] silver_unicos: 243,200 filas
+2026-12-10 17:28:11 | INFO    | [auditoria] silver_validos: 242,410 filas
+2026-12-10 17:28:11 | INFO    | [auditoria] silver_cuarentena: 790 filas
+2026-12-10 17:28:11 | INFO    | [auditoria] silver_excluidos: 0 filas
+2026-12-10 17:28:11 | INFO    | [auditoria] gold_fact_incidente: 242,410 filas
+2026-12-10 17:28:11 | INFO    | [auditoria] gold_dashboard_base: 242,410 filas
+2026-12-10 17:28:11 | INFO    | [auditoria] memoria pico 4,865 MB
+2026-12-10 17:29:14 | INFO    | [copia_resultados] OK en 29.43 s

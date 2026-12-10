@@ -1,0 +1,6 @@
+Control de observabilidad,Mecanismo,Estado
+Auditoría de volúmenes,Logs JSON con conteo de filas por capa (pipeline_sies_u5.jsonl),Validado
+Cuarentena de registros corruptos,790 registros aislados en processed/_cuarentena con su motivo,Validado
+Exclusión de archivos con formato no reconocido,0 archivo(s): —,Validado
+Control de esquema,Encabezados a la entrada y contrato de 17 columnas a la salida de Silver,Validado
+Monitor de memoria RAM,"Muestreo cada 0,2 s (psutil) + gc: pico 4,865 MB (37.5 % de la RAM)",Estable

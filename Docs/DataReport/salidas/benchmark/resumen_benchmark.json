@@ -1,0 +1,26 @@
+{
+  "base_vs_optimizado": {
+    "tiempo_pct": -64.2,
+    "shuffle_pct": -95.0,
+    "memoria_pct": 7.5
+  },
+  "registros_24_meses": 242410,
+  "factores": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "nucleos": 2,
+  "particiones_objetivo": 6,
+  "broadcast_vs_smj_x": 2.88,
+  "particiones_optimas": 6,
+  "cache_barato_x": 0.35,
+  "cache_costoso_x": 2.36,
+  "proyeccion_x": 2.73,
+  "cruces_millones": {
+    "pandas": 65.3,
+    "Polars": null
+  }
+}

@@ -1,0 +1,19 @@
+id,tipo,regla,evaluados,errores,pct_error,severidad,accion,estado
+V01,Integridad,Registros leídos = suma de los archivos,243924,0,0.0,CRITICA,—,APROBADA
+V02,Esquema,Columnas canónicas presentes en todos los archivos,24,0,0.0,CRITICA,—,APROBADA
+V02b,Formato,Archivos con fechas reconocibles (≤ 30 % no convertibles),24,0,0.0,CRITICA,—,APROBADA
+V03,Duplicados,Duplicados eliminados (tolerancia 1 %),243924,724,0.2968,ADVERTENCIA,eliminados,APROBADA CON OBSERVACIONES
+V04,Nulos,numero_incidente no nulo,243200,0,0.0,CRITICA,—,APROBADA
+V05,Nulos,"fecha_inicio convertible (tolerancia 0,5 %)",243200,136,0.0559,CRITICA,cuarentena,APROBADA CON OBSERVACIONES
+V06,Nulos,localidad no nula,243200,0,0.0,CRITICA,—,APROBADA
+V07,Nulos,tipo de incidente no nulo,243200,0,0.0,ADVERTENCIA,—,APROBADA
+V08,Nulos,prioridad no nula,243200,0,0.0,ADVERTENCIA,—,APROBADA
+V09,Rango,"fecha_inicio en [2024-11-01, 2026-11-01)",243200,5,0.0021,CRITICA,cuarentena,APROBADA CON OBSERVACIONES
+V10,Rango,edad entre 0 y 120,243200,0,0.0,ADVERTENCIA,—,APROBADA
+V11,Rango,minutos a recepción entre 0 y 1.440,123201,9,0.0073,ADVERTENCIA,valor anulado,APROBADA CON OBSERVACIONES
+V12,Código,"localidad en el catálogo (tolerancia 0,5 %)",243200,649,0.2669,CRITICA,cuarentena,APROBADA CON OBSERVACIONES
+V13,Código,código de localidad entre 1 y 20,243200,0,0.0,ADVERTENCIA,—,APROBADA
+V14,Código,código de localidad consistente con el nombre,243200,0,0.0,ADVERTENCIA,—,APROBADA
+V15,Código,"prioridad en {Critica, Alta, Media, Baja}",243200,5,0.0021,ADVERTENCIA,se conserva,APROBADA CON OBSERVACIONES
+V16,Código,tipo de incidente en el catálogo,243200,29,0.0119,ADVERTENCIA,se conserva,APROBADA CON OBSERVACIONES
+V17,Formato,numero_incidente con formato CRU-XXXXXXXX-XX,243200,0,0.0,ADVERTENCIA,—,APROBADA

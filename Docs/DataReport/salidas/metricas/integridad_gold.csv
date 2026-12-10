@@ -1,0 +1,9 @@
+tabla,verificacion,obtenido,esperado,resultado
+fact_incidente,filas = Processed:,242410,242410,OK
+fact_incidente,fecha_id sin dimensión:,0,0,OK
+fact_incidente,localidad_id sin dimensión:,0,0,OK
+fact_incidente,código sin dimensión:,0,0,OK
+dashboard_base,filas = Processed:,242410,242410,OK
+temporal_dia_hora,suma de incidentes =,242410,242410,OK
+localidad_mes,suma de incidentes =,242410,242410,OK
+cubo_dashboard,suma de incidentes =,242410,242410,OK

@@ -1,0 +1,6 @@
+tarea,estado,tipo,segundos
+ingesta_bronze,Completed,COMPLETED,37.59
+silver_processed,Completed,COMPLETED,137.16
+gold_curated,Completed,COMPLETED,20.74
+subflow sies-etl-medallion,Completed,COMPLETED,195.76
+auditoria_volumenes,Completed,COMPLETED,0.01
